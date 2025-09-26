@@ -1,0 +1,69 @@
+-- Fullscreen Loading Screen
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local SubTitle = Instance.new("TextLabel")
+local BarBack = Instance.new("Frame")
+local BarFill = Instance.new("Frame")
+local Percent = Instance.new("TextLabel")
+
+ScreenGui.Parent = game.CoreGui
+ScreenGui.IgnoreGuiInset = true
+
+-- Full black background
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+Frame.Size = UDim2.new(1, 0, 1, 0)
+
+-- Title
+Title.Parent = Frame
+Title.Text = "KentScript"
+Title.Font = Enum.Font.GothamBlack
+Title.TextSize = 50
+Title.TextColor3 = Color3.fromRGB(0, 255, 127)
+Title.AnchorPoint = Vector2.new(0.5, 0.5)
+Title.Position = UDim2.new(0.5, 0, 0.35, 0)
+Title.BackgroundTransparency = 1
+
+-- Subtitle
+SubTitle.Parent = Frame
+SubTitle.Text = "Script Loading Please Wait..."
+SubTitle.Font = Enum.Font.Gotham
+SubTitle.TextSize = 20
+SubTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+SubTitle.AnchorPoint = Vector2.new(0.5, 0.5)
+SubTitle.Position = UDim2.new(0.5, 0, 0.43, 0)
+SubTitle.BackgroundTransparency = 1
+
+-- Bar background
+BarBack.Parent = Frame
+BarBack.Size = UDim2.new(0.6, 0, 0.03, 0)
+BarBack.Position = UDim2.new(0.2, 0, 0.55, 0)
+BarBack.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+BarBack.BorderSizePixel = 0
+
+-- Bar fill
+BarFill.Parent = BarBack
+BarFill.Size = UDim2.new(0, 0, 1, 0)
+BarFill.BackgroundColor3 = Color3.fromRGB(0, 255, 127)
+BarFill.BorderSizePixel = 0
+
+-- Percent text
+Percent.Parent = Frame
+Percent.Text = "0%"
+Percent.Font = Enum.Font.GothamBold
+Percent.TextSize = 28
+Percent.TextColor3 = Color3.fromRGB(255, 255, 255)
+Percent.AnchorPoint = Vector2.new(0.5, 0.5)
+Percent.Position = UDim2.new(0.5, 0, 0.63, 0)
+Percent.BackgroundTransparency = 1
+
+-- Loading animation (100 seconds total)
+for i = 1, 100 do
+    BarFill.Size = UDim2.new(i/100, 0, 1, 0)
+    Percent.Text = i.."%"
+    wait(1) -- 1 second per step (100 seconds total)
+end
+
+-- Remove loading screen
+ScreenGui:Destroy()
